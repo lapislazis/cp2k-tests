@@ -1,0 +1,56 @@
+# CIF file created by CP2K particle_methods:write_final_structure
+data_MgO
+_audit_creation_date                  2026-11-30
+_audit_creation_method
+;
+CP2K version 2026.2 (Development Version) (revision unknown)
+Project name MgO
+submitted by lapislazis@nixos
+processed in /home/lapislazis/Projects/cp2k/XAS/MgO/Opt
+generated at 2026-11-30 16:49:50.627
+  -*WARNING*-  -*WARNING*-  -*WARNING*-  -*WARNING*-  -*WARNING*-  -*WARNING*- 
+ WARNING| the lines enclosed in between -*WARNING*- contain metadata
+ WARNING| provided in a tentative format for the newly implemented
+ WARNING| CIF output from CP2K version 2026.2, which may be unstable
+ WARNING| and subject to overhaul in a future release. Contact the
+ WARNING| developers in case a stabilized format is needed for some
+ WARNING| downstream CIF parser with text pattern matchers (regexp).
+ - Optimization type: GEO_OPT
+ - Optimization converged: TRUE
+ - Requested initial cell symmetry: NONE
+ - Cell is numerically orthorhombic: FALSE
+ - Periodicity of cell: T T T
+ - Cell is subject to optimization: FALSE
+ - Final cell vectors A, B, C by rows [angstrom]:
+          3.0100000000        0.0000000000        0.0000000000
+          1.5050000000        2.6067364654        0.0000000000
+          1.5050000000        0.8689121551        2.4576547086
+ -*WARNING*- -*WARNING*- -*WARNING*- -*WARNING*- -*WARNING*- -*WARNING*- 
+;
+
+_symmetry_space_group_name_H-M             'P 1'
+_cell_length_a                        3.01000000
+_cell_length_b                        3.01000000
+_cell_length_c                        3.01000000
+_cell_angle_alpha                    60.00000000
+_cell_angle_beta                     60.00000000
+_cell_angle_gamma                    60.00000000
+_symmetry_Int_Tables_number                    1
+_chemical_formula_structural       'O1 Mg1'
+_chemical_formula_sum              'O1 Mg1'
+_cell_volume                         19.28343903
+_cell_formula_units_Z                          1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  O     O1        1    0.50000036    0.50000016    0.49999962    1.00
+  Mg    Mg2       1    0.99999969    0.99999981    0.00000030    1.00

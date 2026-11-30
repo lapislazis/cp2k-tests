@@ -1,0 +1,3124 @@
+ DBCSR| CPU Multiplication driver                                           BLAS (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               4
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-11-30 17:07:03.735
+ ***** ** ***  *** **   PROGRAM STARTED ON                                 nixos
+ **    ****   ******    PROGRAM STARTED BY                            lapislazis
+ ***** **    ** ** **   PROGRAM PROCESS ID                                 16199
+  **** **  *******  **  PROGRAM STARTED IN /home/lapislazis/Projects/cp2k/XAS/Mg
+                                           S/Opt
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      unknown
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack plumed2 sp
+ CP2K|            glib libdftd4 s_dftd3 mctc-lib tblite sirius sirius_dftd3 siri
+ CP2K|            ius_dftd4 libvori libbqb libvdwxc hdf5 trexio greenx libwigner
+ CP2K|            rnj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   1980-01-01 00:00:00
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 16.2.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                                   /build/source/build
+ CP2K| Program executable     /nix/store/d77yj4ikc15dqyqlkd79l4ns337gsfd4-cp2k-2
+ CP2K|                        026.2-unstable-2026-11-05/bin/.cp2k.psmp-wrapped
+ CP2K| Data directory path    /nix/store/d77yj4ikc15dqyqlkd79l4ns337gsfd4-cp2k-2
+ CP2K|                        026.2-unstable-2026-11-05/share/cp2k
+ CP2K| Input file name                                               MgS_Opt.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                      GTH_BASIS_SETS
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        MgS
+ GLOBAL| Run type                                                        GEO_OPT
+ GLOBAL| FFT library                                                       FFTW3
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization requested                          F
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             4
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                        AMD Ryzen 7 7700 8-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal             31915760      31915760      31915760      31915760
+ MEMORY| MemFree              21441336      21441336      21441336      21441336
+ MEMORY| Buffers                  2004          2004          2004          2004
+ MEMORY| Cached                4811132       4811132       4811132       4811132
+ MEMORY| Slab                   343924        343924        343924        343924
+ MEMORY| SReclaimable           146912        146912        146912        146912
+ MEMORY| MemLikelyFree        26401384      26401384      26401384      26401384
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     4
+                             - Shells:                                        11
+                             - Primitive Cartesian functions:                 12
+                             - Cartesian basis functions:                     29
+                             - Spherical basis functions:                     27
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        No outer SCF
+
+ BFGS| Matrix update method: DIRECT
+
+ BFGS| Use rational function optimization for step estimation:                NO
+ BFGS| Use model Hessian for initial guess:                                  YES
+ BFGS| Restart Hessian:                                                       NO
+ BFGS| Trust radius:                                                       0.472
+
+ *******************************************************************************
+ ***                     STARTING GEOMETRY OPTIMIZATION                      ***
+ ***                                   BFGS                                  ***
+ *******************************************************************************
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.1     0.21967060       -69.0011156703 -6.90E+01
+     2 OT DIIS     0.15E+00    0.1     0.15977018       -69.4811839272 -4.80E-01
+     3 OT DIIS     0.15E+00    0.1     0.04328115       -69.7095566591 -2.28E-01
+     4 OT DIIS     0.15E+00    0.1     0.00850393       -69.7432458200 -3.37E-02
+     5 OT DIIS     0.15E+00    0.1     0.00300767       -69.7446308001 -1.38E-03
+     6 OT DIIS     0.15E+00    0.1     0.00206713       -69.7449500491 -3.19E-04
+     7 OT DIIS     0.15E+00    0.1     0.00111022       -69.7452034653 -2.53E-04
+     8 OT DIIS     0.15E+00    0.1     0.00040768       -69.7452872103 -8.37E-05
+     9 OT DIIS     0.15E+00    0.1     0.00008374       -69.7452968507 -9.64E-06
+    10 OT DIIS     0.15E+00    0.1     0.00001923       -69.7452970894 -2.39E-07
+    11 OT DIIS     0.15E+00    0.1     0.00000557       -69.7452970997 -1.03E-08
+    12 OT DIIS     0.15E+00    0.1     0.00000186       -69.7452971003 -6.19E-10
+    13 OT DIIS     0.15E+00    0.1     0.00000082       -69.7452971004 -8.80E-11
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -15.9999854953        0.0000145047
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000145040
+  Total charge density g-space grids:           0.0000145040
+
+  Overlap energy of the core charge distribution:               0.01459245287264
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     53.55012454292925
+  Hartree energy:                                              58.70535164259611
+  Exchange-correlation energy:                                -11.48910695026445
+
+  Total energy:                                               -69.74529710035918
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -69.745297100369854
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              0
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -69.7452971004
+ OPT| Used time [s]                                                        1.164
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    394
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+  Step is scaled; Scaling factor =  0.44627
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.10828143       -72.3998301778 -7.24E+01
+     2 OT DIIS     0.15E+00    0.1     0.05317819       -72.6673959117 -2.68E-01
+     3 OT DIIS     0.15E+00    0.1     0.04864008       -72.7748559322 -1.07E-01
+     4 OT SD       0.15E+00    0.1     0.04956986       -72.7953964847 -2.05E-02
+     5 OT SD       0.15E+00    0.1     0.04500075       -72.8723058826 -7.69E-02
+     6 OT SD       0.15E+00    0.1     0.03043376       -72.9281262506 -5.58E-02
+     7 OT SD       0.15E+00    0.1     0.01724578       -72.9515702561 -2.34E-02
+     8 OT DIIS     0.15E+00    0.1     0.01007836       -72.9591292505 -7.56E-03
+     9 OT SD       0.15E+00    0.1     0.02905464       -72.9498058772  9.32E-03
+    10 OT DIIS     0.15E+00    0.1     0.01404588       -72.9605693563 -1.08E-02
+    11 OT DIIS     0.15E+00    0.1     0.00553582       -72.9635145325 -2.95E-03
+    12 OT DIIS     0.15E+00    0.1     0.00114778       -72.9639895612 -4.75E-04
+    13 OT DIIS     0.15E+00    0.1     0.00107623       -72.9639960479 -6.49E-06
+    14 OT DIIS     0.15E+00    0.1     0.00013563       -72.9640151120 -1.91E-05
+    15 OT DIIS     0.15E+00    0.1     0.00005495       -72.9640157369 -6.25E-07
+    16 OT DIIS     0.15E+00    0.1     0.00002522       -72.9640158632 -1.26E-07
+    17 OT DIIS     0.15E+00    0.1     0.00000836       -72.9640158922 -2.90E-08
+    18 OT DIIS     0.15E+00    0.1     0.00000467       -72.9640158946 -2.45E-09
+    19 OT DIIS     0.15E+00    0.1     0.00000126       -72.9640158957 -1.07E-09
+    20 OT DIIS     0.15E+00    0.1     0.00000063       -72.9640158957 -5.92E-11
+
+  *** SCF run converged in    20 steps ***
+
+
+  Electronic density on regular grids:        -16.0000001699       -0.0000001699
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000001706
+  Total charge density g-space grids:          -0.0000001706
+
+  Overlap energy of the core charge distribution:               0.00000000086914
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     50.34249839004550
+  Hartree energy:                                              58.41097213979328
+  Exchange-correlation energy:                                -11.19122763794287
+
+  Total energy:                                               -72.96401589572770
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -72.964015895746229
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              1
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -72.9640158957
+ OPT| Effective energy change [hartree]                            -3.2187187954
+ OPT| Predicted energy change [hartree]                            -7.6039237828
+ OPT| Scaling factor                                                0.4462683293
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        1.749
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.4093769092
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.3359730192
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.2966922544
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    394
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.14718689       -72.6454794096 -7.26E+01
+     2 OT DIIS     0.15E+00    0.1     0.04540214       -73.0349920093 -3.90E-01
+     3 OT DIIS     0.15E+00    0.1     0.01676272       -73.0757499342 -4.08E-02
+     4 OT DIIS     0.15E+00    0.1     0.00461560       -73.0821341101 -6.38E-03
+     5 OT DIIS     0.15E+00    0.1     0.00162012       -73.0824759810 -3.42E-04
+     6 OT DIIS     0.15E+00    0.1     0.00049145       -73.0825675761 -9.16E-05
+     7 OT DIIS     0.15E+00    0.1     0.00022311       -73.0825750014 -7.43E-06
+     8 OT DIIS     0.15E+00    0.1     0.00007284       -73.0825767827 -1.78E-06
+     9 OT DIIS     0.15E+00    0.1     0.00002638       -73.0825769372 -1.55E-07
+    10 OT DIIS     0.15E+00    0.1     0.00000627       -73.0825769620 -2.48E-08
+    11 OT DIIS     0.15E+00    0.1     0.00000257       -73.0825769633 -1.30E-09
+    12 OT DIIS     0.15E+00    0.1     0.00000083       -73.0825769636 -2.33E-10
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -15.9999985320        0.0000014680
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000014673
+  Total charge density g-space grids:           0.0000014673
+
+  Overlap energy of the core charge distribution:               0.00000000000428
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.92161533166392
+  Hartree energy:                                              58.66077294456348
+  Exchange-correlation energy:                                -11.13870645129362
+
+  Total energy:                                               -73.08257696355469
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.082576963570730
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              2
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.0825769636
+ OPT| Effective energy change [hartree]                            -0.1185610678
+ OPT| Predicted energy change [hartree]                            -0.0558305321
+ OPT| Scaling factor                                                0.4462683293
+ OPT| Step size                                                     0.4664672999
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        1.102
+ OPT|
+ OPT| Maximum step size                                             0.4664672999
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.3051445696
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.1831182877
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.1361786778
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+ BFGS| Damped update, curvature ratio y.s/(s.B.s):     0.1861 (threshold 0.2)
+
+  Step is scaled; Scaling factor =  0.08986
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.12923880       -72.7866089153 -7.28E+01
+     2 OT DIIS     0.15E+00    0.1     0.04891810       -73.0884216782 -3.02E-01
+     3 OT DIIS     0.15E+00    0.1     0.02109426       -73.1287824840 -4.04E-02
+     4 OT DIIS     0.15E+00    0.1     0.00917004       -73.1375631686 -8.78E-03
+     5 OT DIIS     0.15E+00    0.1     0.00418996       -73.1386845280 -1.12E-03
+     6 OT DIIS     0.15E+00    0.1     0.00167994       -73.1390828501 -3.98E-04
+     7 OT DIIS     0.15E+00    0.1     0.00070515       -73.1391784400 -9.56E-05
+     8 OT DIIS     0.15E+00    0.1     0.00014081       -73.1391967109 -1.83E-05
+     9 OT DIIS     0.15E+00    0.1     0.00004446       -73.1391972997 -5.89E-07
+    10 OT DIIS     0.15E+00    0.1     0.00000777       -73.1391973324 -3.28E-08
+    11 OT DIIS     0.15E+00    0.1     0.00000253       -73.1391973337 -1.29E-09
+    12 OT DIIS     0.15E+00    0.1     0.00000098       -73.1391973339 -1.53E-10
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -16.0000003746       -0.0000003746
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000003753
+  Total charge density g-space grids:          -0.0000003753
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.65219326426332
+  Hartree energy:                                              58.83391867618181
+  Exchange-correlation energy:                                -11.09905048582248
+
+  Total energy:                                               -73.13919733387011
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.139197333888177
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              3
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1391973339
+ OPT| Effective energy change [hartree]                            -0.0566203703
+ OPT| Predicted energy change [hartree]                            -0.0850546767
+ OPT| Scaling factor                                                0.0898607190
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        1.093
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.3175794436
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0527680520
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0337063431
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+  Step is scaled; Scaling factor =  0.75424
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.10395438       -72.9480747205 -7.29E+01
+     2 OT DIIS     0.15E+00    0.1     0.05057856       -73.1160507294 -1.68E-01
+     3 OT DIIS     0.15E+00    0.1     0.02180264       -73.1452091678 -2.92E-02
+     4 OT DIIS     0.15E+00    0.1     0.00468472       -73.1522582031 -7.05E-03
+     5 OT DIIS     0.15E+00    0.1     0.00144865       -73.1526336108 -3.75E-04
+     6 OT DIIS     0.15E+00    0.1     0.00068969       -73.1526687299 -3.51E-05
+     7 OT DIIS     0.15E+00    0.1     0.00010428       -73.1526751959 -6.47E-06
+     8 OT DIIS     0.15E+00    0.1     0.00002983       -73.1526754740 -2.78E-07
+     9 OT DIIS     0.15E+00    0.1     0.00000923       -73.1526754897 -1.57E-08
+    10 OT DIIS     0.15E+00    0.1     0.00000336       -73.1526754910 -1.30E-09
+    11 OT DIIS     0.15E+00    0.1     0.00000094       -73.1526754912 -2.11E-10
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -16.0000001300       -0.0000001300
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000001307
+  Total charge density g-space grids:          -0.0000001307
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.49402006237436
+  Hartree energy:                                              58.94733585893471
+  Exchange-correlation energy:                                -11.06777262401486
+
+  Total energy:                                               -73.15267549119855
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.152675491221913
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              4
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1526754912
+ OPT| Effective energy change [hartree]                            -0.0134781573
+ OPT| Predicted energy change [hartree]                            -0.0390698460
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        1.008
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.3482763822
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0346197255
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0223032860
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.11717802       -72.9141487430 -7.29E+01
+     2 OT DIIS     0.15E+00    0.1     0.06527973       -73.1060939746 -1.92E-01
+     3 OT DIIS     0.15E+00    0.1     0.02359178       -73.1499661979 -4.39E-02
+     4 OT DIIS     0.15E+00    0.1     0.00545468       -73.1590017842 -9.04E-03
+     5 OT DIIS     0.15E+00    0.1     0.00153668       -73.1593787001 -3.77E-04
+     6 OT DIIS     0.15E+00    0.1     0.00070616       -73.1594240985 -4.54E-05
+     7 OT DIIS     0.15E+00    0.1     0.00016241       -73.1594306002 -6.50E-06
+     8 OT DIIS     0.15E+00    0.1     0.00005297       -73.1594311790 -5.79E-07
+     9 OT DIIS     0.15E+00    0.1     0.00001916       -73.1594312284 -4.95E-08
+    10 OT DIIS     0.15E+00    0.1     0.00000510       -73.1594312335 -5.05E-09
+    11 OT DIIS     0.15E+00    0.1     0.00000128       -73.1594312340 -5.64E-10
+    12 OT DIIS     0.15E+00    0.1     0.00000021       -73.1594312341 -4.69E-11
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -16.0000081353       -0.0000081353
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000081361
+  Total charge density g-space grids:          -0.0000081361
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.46727847686900
+  Hartree energy:                                              58.96337824908204
+  Exchange-correlation energy:                                -11.06382917153566
+
+  Total energy:                                               -73.15943123407737
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.159431234077971
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              5
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1594312341
+ OPT| Effective energy change [hartree]                            -0.0067557429
+ OPT| Predicted energy change [hartree]                            -0.0092177004
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.1921902273
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        1.086
+ OPT|
+ OPT| Maximum step size                                             0.1921902273
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.1493049094
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0110783641
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0063741639
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.10578170       -72.9906349894 -7.30E+01
+     2 OT DIIS     0.15E+00    0.1     0.07365515       -73.1042507400 -1.14E-01
+     3 OT DIIS     0.15E+00    0.1     0.02061266       -73.1523077799 -4.81E-02
+     4 OT DIIS     0.15E+00    0.1     0.00426446       -73.1595173401 -7.21E-03
+     5 OT DIIS     0.15E+00    0.1     0.00102442       -73.1598770154 -3.60E-04
+     6 OT DIIS     0.15E+00    0.1     0.00040044       -73.1599001318 -2.31E-05
+     7 OT DIIS     0.15E+00    0.1     0.00014359       -73.1599025285 -2.40E-06
+     8 OT DIIS     0.15E+00    0.1     0.00003007       -73.1599029693 -4.41E-07
+     9 OT DIIS     0.15E+00    0.1     0.00000843       -73.1599029932 -2.40E-08
+    10 OT DIIS     0.15E+00    0.1     0.00000370       -73.1599029943 -1.10E-09
+    11 OT DIIS     0.15E+00    0.1     0.00000091       -73.1599029945 -2.07E-10
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -16.0000057245       -0.0000057245
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000057252
+  Total charge density g-space grids:          -0.0000057252
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.46900763684999
+  Hartree energy:                                              58.96205931685738
+  Exchange-correlation energy:                                -11.06471115976276
+
+  Total energy:                                               -73.15990299454815
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.159902994566167
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              6
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1599029946
+ OPT| Effective energy change [hartree]                            -0.0004717605
+ OPT| Predicted energy change [hartree]                            -0.0004022517
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0443996535
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        1.010
+ OPT|
+ OPT| Maximum step size                                             0.0443996535
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0282688536
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0050878612
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0032562646
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      7
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.06022090       -73.1021804842 -7.31E+01
+     2 OT DIIS     0.15E+00    0.1     0.03366961       -73.1456391510 -4.35E-02
+     3 OT DIIS     0.15E+00    0.1     0.00955027       -73.1579043071 -1.23E-02
+     4 OT DIIS     0.15E+00    0.1     0.00162236       -73.1599528875 -2.05E-03
+     5 OT DIIS     0.15E+00    0.1     0.00046225       -73.1599941500 -4.13E-05
+     6 OT DIIS     0.15E+00    0.1     0.00018446       -73.1599983421 -4.19E-06
+     7 OT DIIS     0.15E+00    0.1     0.00003900       -73.1599988733 -5.31E-07
+     8 OT DIIS     0.15E+00    0.1     0.00000876       -73.1599989073 -3.40E-08
+     9 OT DIIS     0.15E+00    0.1     0.00000318       -73.1599989091 -1.79E-09
+    10 OT DIIS     0.15E+00    0.1     0.00000052       -73.1599989092 -1.31E-10
+
+  *** SCF run converged in    10 steps ***
+
+
+  Electronic density on regular grids:        -16.0000023237       -0.0000023237
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000023244
+  Total charge density g-space grids:          -0.0000023244
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.47578322651196
+  Hartree energy:                                              58.95715119606167
+  Exchange-correlation energy:                                -11.06667454328928
+
+  Total energy:                                               -73.15999890920840
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.159998909215020
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              7
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1599989092
+ OPT| Effective energy change [hartree]                            -0.0000959146
+ OPT| Predicted energy change [hartree]                            -0.0000960426
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0222834564
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.967
+ OPT|
+ OPT| Maximum step size                                             0.0222834564
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0164802355
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0058030737
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0046794433
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      8
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.01643580       -73.1555061176 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00746171       -73.1591631080 -3.66E-03
+     3 OT DIIS     0.15E+00    0.1     0.00235446       -73.1598968656 -7.34E-04
+     4 OT DIIS     0.15E+00    0.1     0.00017110       -73.1600405944 -1.44E-04
+     5 OT DIIS     0.15E+00    0.1     0.00006418       -73.1600411425 -5.48E-07
+     6 OT DIIS     0.15E+00    0.1     0.00001623       -73.1600412280 -8.55E-08
+     7 OT DIIS     0.15E+00    0.1     0.00000369       -73.1600412321 -4.03E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000073       -73.1600412324 -3.32E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:        -16.0000023582       -0.0000023582
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000023589
+  Total charge density g-space grids:          -0.0000023589
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.47891295727548
+  Hartree energy:                                              58.95478215212908
+  Exchange-correlation energy:                                -11.06747755329687
+
+  Total energy:                                               -73.16004123238505
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160041232395358
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              8
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1600412324
+ OPT| Effective energy change [hartree]                            -0.0000423232
+ OPT| Predicted energy change [hartree]                            -0.0000286513
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0155705775
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.774
+ OPT|
+ OPT| Maximum step size                                             0.0155705775
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0098358992
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0048020233
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0044017889
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:      9
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00186602       -73.1599992871 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00084304       -73.1600489114 -4.96E-05
+     3 OT DIIS     0.15E+00    0.1     0.00028598       -73.1600586084 -9.70E-06
+     4 OT DIIS     0.15E+00    0.1     0.00002082       -73.1600607206 -2.11E-06
+     5 OT DIIS     0.15E+00    0.1     0.00000865       -73.1600607286 -8.04E-09
+     6 OT DIIS     0.15E+00    0.1     0.00000107       -73.1600607300 -1.34E-09
+     7 OT DIIS     0.15E+00    0.1     0.00000030       -73.1600607300 -2.14E-11
+
+  *** SCF run converged in     7 steps ***
+
+
+  Electronic density on regular grids:        -16.0000034051       -0.0000034051
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000034058
+  Total charge density g-space grids:          -0.0000034058
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.48158671159818
+  Hartree energy:                                              58.95268649098226
+  Exchange-correlation energy:                                -11.06807514409136
+
+  Total energy:                                               -73.16006073000366
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160060730005625
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              9
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1600607300
+ OPT| Effective energy change [hartree]                            -0.0000194976
+ OPT| Predicted energy change [hartree]                            -0.0000152655
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0128454469
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.686
+ OPT|
+ OPT| Maximum step size                                             0.0128454469
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0081925227
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0052593528
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0041790093
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     10
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00065197       -73.1600850539 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00029375       -73.1600915669 -6.51E-06
+     3 OT DIIS     0.15E+00    0.1     0.00010912       -73.1600928011 -1.23E-06
+     4 OT DIIS     0.15E+00    0.1     0.00000856       -73.1600931004 -2.99E-07
+     5 OT DIIS     0.15E+00    0.1     0.00000337       -73.1600931017 -1.31E-09
+     6 OT DIIS     0.15E+00    0.1     0.00000071       -73.1600931020 -2.11E-10
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -16.0000062350       -0.0000062350
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000062357
+  Total charge density g-space grids:          -0.0000062357
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.48314127517639
+  Hartree energy:                                              58.95130408526570
+  Exchange-correlation energy:                                -11.06827967390748
+
+  Total energy:                                               -73.16009310195814
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160093101966254
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             10
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1600931020
+ OPT| Effective energy change [hartree]                            -0.0000323720
+ OPT| Predicted energy change [hartree]                            -0.0000155840
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0136759538
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.610
+ OPT|
+ OPT| Maximum step size                                             0.0136759538
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0079180659
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0054410394
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0040685315
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     11
+ --------------------------
+ BFGS| Damped update, curvature ratio y.s/(s.B.s):    -0.0218 (threshold 0.2)
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00115602       -73.1602225489 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00051547       -73.1602456830 -2.31E-05
+     3 OT DIIS     0.15E+00    0.1     0.00021712       -73.1602499110 -4.23E-06
+     4 OT DIIS     0.15E+00    0.1     0.00001600       -73.1602510264 -1.12E-06
+     5 OT DIIS     0.15E+00    0.1     0.00000594       -73.1602510315 -5.13E-09
+     6 OT DIIS     0.15E+00    0.1     0.00000154       -73.1602510322 -6.88E-10
+     7 OT DIIS     0.15E+00    0.1     0.00000024       -73.1602510323 -3.97E-11
+
+  *** SCF run converged in     7 steps ***
+
+
+  Electronic density on regular grids:        -16.0000053379       -0.0000053379
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000053386
+  Total charge density g-space grids:          -0.0000053386
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.48935115787653
+  Hartree energy:                                              58.94660182392941
+  Exchange-correlation energy:                                -11.06994522558987
+
+  Total energy:                                               -73.16025103227668
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160251032277998
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             11
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1602510323
+ OPT| Effective energy change [hartree]                            -0.0001579303
+ OPT| Predicted energy change [hartree]                            -0.0001208775
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0847675014
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.684
+ OPT|
+ OPT| Maximum step size                                             0.0847675014
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0519729560
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0062485463
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0047708646
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     12
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00214820       -73.1602474173 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00095782       -73.1603179862 -7.06E-05
+     3 OT DIIS     0.15E+00    0.1     0.00035355       -73.1603312004 -1.32E-05
+     4 OT DIIS     0.15E+00    0.1     0.00002569       -73.1603343693 -3.17E-06
+     5 OT DIIS     0.15E+00    0.1     0.00001068       -73.1603343813 -1.21E-08
+     6 OT DIIS     0.15E+00    0.1     0.00000142       -73.1603343835 -2.11E-09
+     7 OT DIIS     0.15E+00    0.1     0.00000034       -73.1603343835 -4.81E-11
+
+  *** SCF run converged in     7 steps ***
+
+
+  Electronic density on regular grids:        -15.9999983065        0.0000016935
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000016928
+  Total charge density g-space grids:           0.0000016928
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.49398809587598
+  Hartree energy:                                              58.94352484147213
+  Exchange-correlation energy:                                -11.07158853236250
+
+  Total energy:                                               -73.16033438350715
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160334383510829
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             12
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1603343835
+ OPT| Effective energy change [hartree]                            -0.0000833512
+ OPT| Predicted energy change [hartree]                            -0.0000437866
+ OPT| Scaling factor                                                0.7542378702
+ OPT| Step size                                                     0.0478147352
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.686
+ OPT|
+ OPT| Maximum step size                                             0.0478147352
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0279946240
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0053688965
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0044177756
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     13
+ --------------------------
+ BFGS| Damped update, curvature ratio y.s/(s.B.s):     0.0702 (threshold 0.2)
+
+  Step is scaled; Scaling factor =  0.58687
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00749995       -73.1589501632 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00331038       -73.1599760503 -1.03E-03
+     3 OT DIIS     0.15E+00    0.1     0.00144584       -73.1601631370 -1.87E-04
+     4 OT DIIS     0.15E+00    0.1     0.00010893       -73.1602114029 -4.83E-05
+     5 OT DIIS     0.15E+00    0.1     0.00003987       -73.1602116422 -2.39E-07
+     6 OT DIIS     0.15E+00    0.1     0.00000885       -73.1602116754 -3.32E-08
+     7 OT DIIS     0.15E+00    0.1     0.00000199       -73.1602116768 -1.32E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000028       -73.1602116769 -1.01E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:        -16.0000010525       -0.0000010525
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000010532
+  Total charge density g-space grids:          -0.0000010532
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.54236824973599
+  Hartree energy:                                              58.90626032673423
+  Exchange-correlation energy:                                -11.08258146483378
+
+  Total energy:                                               -73.16021167685632
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160211676857671
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             13
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1602116769
+ OPT| Effective energy change [hartree]                             0.0001227067
+ OPT| Predicted energy change [hartree]                            -0.0005890833
+ OPT| Scaling factor                                                0.5868652123
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.771
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2785282678
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0136477433
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0081413545
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     14
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.01984145       -73.1524309613 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00891995       -73.1590976828 -6.67E-03
+     3 OT DIIS     0.15E+00    0.1     0.00368736       -73.1603336458 -1.24E-03
+     4 OT DIIS     0.15E+00    0.1     0.00030815       -73.1606611865 -3.28E-04
+     5 OT DIIS     0.15E+00    0.1     0.00011614       -73.1606629863 -1.80E-06
+     6 OT DIIS     0.15E+00    0.1     0.00002705       -73.1606632785 -2.92E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000796       -73.1606632896 -1.11E-08
+     8 OT DIIS     0.15E+00    0.1     0.00000273       -73.1606632911 -1.45E-09
+     9 OT DIIS     0.15E+00    0.1     0.00000018       -73.1606632912 -1.25E-10
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -15.9999995784        0.0000004216
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000004209
+  Total charge density g-space grids:           0.0000004209
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.52659804413403
+  Hartree energy:                                              58.91825825499571
+  Exchange-correlation energy:                                -11.07926080185624
+
+  Total energy:                                               -73.16066329121925
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.160663291219990
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             14
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1606632912
+ OPT| Effective energy change [hartree]                            -0.0004516144
+ OPT| Predicted energy change [hartree]                            -0.0003355843
+ OPT| Scaling factor                                                0.5868652123
+ OPT| Step size                                                     0.1194919380
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.860
+ OPT|
+ OPT| Maximum step size                                             0.1194919380
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0725908306
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0114809539
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0062091558
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     15
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.01910323       -73.1530466391 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00827760       -73.1597208599 -6.67E-03
+     3 OT DIIS     0.15E+00    0.1     0.00359243       -73.1609092490 -1.19E-03
+     4 OT DIIS     0.15E+00    0.1     0.00032125       -73.1612053644 -2.96E-04
+     5 OT DIIS     0.15E+00    0.1     0.00010901       -73.1612071576 -1.79E-06
+     6 OT DIIS     0.15E+00    0.1     0.00003053       -73.1612074243 -2.67E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000675       -73.1612074391 -1.48E-08
+     8 OT DIIS     0.15E+00    0.1     0.00000158       -73.1612074401 -9.93E-10
+     9 OT DIIS     0.15E+00    0.1     0.00000013       -73.1612074401 -3.99E-11
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -15.9999971367        0.0000028633
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000028626
+  Total charge density g-space grids:           0.0000028626
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.54653106317235
+  Hartree energy:                                              58.90277983119161
+  Exchange-correlation energy:                                -11.08425954601489
+
+  Total energy:                                               -73.16120744014368
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.161207440143940
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             15
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1612074401
+ OPT| Effective energy change [hartree]                            -0.0005441489
+ OPT| Predicted energy change [hartree]                            -0.0006884781
+ OPT| Scaling factor                                                0.5868652123
+ OPT| Step size                                                     0.1917922190
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.862
+ OPT|
+ OPT| Maximum step size                                             0.1917922190
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.1211634409
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0086756124
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0050517643
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     16
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.01447704       -73.1565192020 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00642320       -73.1603790243 -3.86E-03
+     3 OT DIIS     0.15E+00    0.1     0.00283125       -73.1610901225 -7.11E-04
+     4 OT DIIS     0.15E+00    0.1     0.00022160       -73.1612745624 -1.84E-04
+     5 OT DIIS     0.15E+00    0.1     0.00008010       -73.1612756267 -1.06E-06
+     6 OT DIIS     0.15E+00    0.1     0.00001667       -73.1612757541 -1.27E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000491       -73.1612757587 -4.68E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000157       -73.1612757593 -5.29E-10
+     9 OT DIIS     0.15E+00    0.1     0.00000011       -73.1612757593 -4.15E-11
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -15.9999886780        0.0000113220
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000113213
+  Total charge density g-space grids:           0.0000113213
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.54130787467246
+  Hartree energy:                                              58.90741249191760
+  Exchange-correlation energy:                                -11.08373733741496
+
+  Total energy:                                               -73.16127575931766
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.161275759318059
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             16
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1612757593
+ OPT| Effective energy change [hartree]                            -0.0000683192
+ OPT| Predicted energy change [hartree]                            -0.0001908933
+ OPT| Scaling factor                                                0.5868652123
+ OPT| Step size                                                     0.0573283779
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.858
+ OPT|
+ OPT| Maximum step size                                             0.0573283779
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0339505416
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0050302896
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0038087932
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     17
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.01212961       -73.1583578093 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00528729       -73.1607609628 -2.40E-03
+     3 OT DIIS     0.15E+00    0.1     0.00208875       -73.1611930781 -4.32E-04
+     4 OT DIIS     0.15E+00    0.1     0.00016331       -73.1613019908 -1.09E-04
+     5 OT DIIS     0.15E+00    0.1     0.00006192       -73.1613024619 -4.71E-07
+     6 OT DIIS     0.15E+00    0.1     0.00001467       -73.1613025436 -8.16E-08
+     7 OT DIIS     0.15E+00    0.1     0.00000314       -73.1613025474 -3.77E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000059       -73.1613025476 -2.43E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:        -15.9999898951        0.0000101049
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000101042
+  Total charge density g-space grids:           0.0000101042
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.54340510673521
+  Hartree energy:                                              58.90569556010887
+  Exchange-correlation energy:                                -11.08414442595769
+
+  Total energy:                                               -73.16130254760637
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.161302547611825
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             17
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1613025476
+ OPT| Effective energy change [hartree]                            -0.0000267883
+ OPT| Predicted energy change [hartree]                            -0.0000160312
+ OPT| Scaling factor                                                0.5868652123
+ OPT| Step size                                                     0.0061353297
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.772
+ OPT|
+ OPT| Maximum step size                                             0.0061353297
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0031294723
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0051668453
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0039007755
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     18
+ --------------------------
+
+  Step is scaled; Scaling factor =  0.91181
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.01500088       -73.1562184378 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00637936       -73.1606810465 -4.46E-03
+     3 OT DIIS     0.15E+00    0.1     0.00273813       -73.1614806773 -8.00E-04
+     4 OT DIIS     0.15E+00    0.1     0.00017687       -73.1616376289 -1.57E-04
+     5 OT DIIS     0.15E+00    0.1     0.00005954       -73.1616382806 -6.52E-07
+     6 OT DIIS     0.15E+00    0.1     0.00001188       -73.1616383373 -5.67E-08
+     7 OT DIIS     0.15E+00    0.1     0.00000296       -73.1616383399 -2.64E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000079       -73.1616383401 -1.80E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:        -16.0000002176       -0.0000002176
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000002183
+  Total charge density g-space grids:          -0.0000002183
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.65484073193706
+  Hartree energy:                                              58.81734042917581
+  Exchange-correlation energy:                                -11.10756071274513
+
+  Total energy:                                               -73.16163834012501
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.161638340139476
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             18
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1616383401
+ OPT| Effective energy change [hartree]                            -0.0003357925
+ OPT| Predicted energy change [hartree]                            -0.0007928328
+ OPT| Scaling factor                                                0.9118147643
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.778
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2193459090
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0267819376
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0151608623
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     19
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.03462067       -73.1352696938 -7.31E+01
+     2 OT DIIS     0.15E+00    0.1     0.01371267       -73.1581505118 -2.29E-02
+     3 OT DIIS     0.15E+00    0.1     0.00578230       -73.1618583407 -3.71E-03
+     4 OT DIIS     0.15E+00    0.1     0.00071151       -73.1626189593 -7.61E-04
+     5 OT DIIS     0.15E+00    0.1     0.00025444       -73.1626288765 -9.92E-06
+     6 OT DIIS     0.15E+00    0.1     0.00005123       -73.1626306847 -1.81E-06
+     7 OT DIIS     0.15E+00    0.1     0.00001544       -73.1626307248 -4.01E-08
+     8 OT DIIS     0.15E+00    0.1     0.00000471       -73.1626307291 -4.35E-09
+     9 OT DIIS     0.15E+00    0.1     0.00000026       -73.1626307295 -4.15E-10
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -15.9999996078        0.0000003922
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000003915
+  Total charge density g-space grids:           0.0000003915
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.65317139176925
+  Hartree energy:                                              58.81804186887312
+  Exchange-correlation energy:                                -11.10758520168072
+
+  Total energy:                                               -73.16263072953110
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.162630729532253
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             19
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1626307295
+ OPT| Effective energy change [hartree]                            -0.0009923894
+ OPT| Predicted energy change [hartree]                            -0.0006041675
+ OPT| Scaling factor                                                0.9118147643
+ OPT| Step size                                                     0.0375914218
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.855
+ OPT|
+ OPT| Maximum step size                                             0.0375914218
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0179878210
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0179489769
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0103183711
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     20
+ --------------------------
+
+  Step is scaled; Scaling factor =  0.99853
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.03417577       -73.1332483763 -7.31E+01
+     2 OT DIIS     0.15E+00    0.1     0.01369543       -73.1580216906 -2.48E-02
+     3 OT DIIS     0.15E+00    0.1     0.00517400       -73.1621040598 -4.08E-03
+     4 OT DIIS     0.15E+00    0.1     0.00057295       -73.1625211207 -4.17E-04
+     5 OT DIIS     0.15E+00    0.1     0.00018943       -73.1625275239 -6.40E-06
+     6 OT DIIS     0.15E+00    0.1     0.00004758       -73.1625281547 -6.31E-07
+     7 OT DIIS     0.15E+00    0.1     0.00001134       -73.1625281964 -4.17E-08
+     8 OT DIIS     0.15E+00    0.1     0.00000225       -73.1625281987 -2.34E-09
+     9 OT DIIS     0.15E+00    0.1     0.00000016       -73.1625281988 -1.16E-10
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -16.0000001540       -0.0000001540
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000001547
+  Total charge density g-space grids:          -0.0000001547
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.64983884311006
+  Hartree energy:                                              58.81949486873191
+  Exchange-correlation energy:                                -11.10560312218796
+
+  Total energy:                                               -73.16252819883874
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.162528198839269
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             20
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1625281988
+ OPT| Effective energy change [hartree]                             0.0001025307
+ OPT| Predicted energy change [hartree]                            -0.0014341782
+ OPT| Scaling factor                                                0.9985310386
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.851
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2243116182
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0076955216
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0037519424
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     21
+ --------------------------
+
+  Step is scaled; Scaling factor =  0.55817
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.02980813       -73.1505147792 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00954054       -73.1677871257 -1.73E-02
+     3 OT DIIS     0.15E+00    0.1     0.00309397       -73.1699459844 -2.16E-03
+     4 OT DIIS     0.15E+00    0.1     0.00049859       -73.1701915112 -2.46E-04
+     5 OT DIIS     0.15E+00    0.1     0.00012233       -73.1701951994 -3.69E-06
+     6 OT DIIS     0.15E+00    0.1     0.00001654       -73.1701955792 -3.80E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000501       -73.1701955848 -5.61E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000177       -73.1701955852 -4.06E-10
+     9 OT DIIS     0.15E+00    0.1     0.00000021       -73.1701955852 -5.41E-11
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -16.0000018565       -0.0000018565
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000018572
+  Total charge density g-space grids:          -0.0000018572
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.54766736772167
+  Hartree energy:                                              58.89362549095954
+  Exchange-correlation energy:                                -11.08522965542639
+
+  Total energy:                                               -73.17019558523795
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.170195585238986
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             21
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1701955852
+ OPT| Effective energy change [hartree]                            -0.0076673864
+ OPT| Predicted energy change [hartree]                            -0.0009391692
+ OPT| Scaling factor                                                0.5581657793
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.862
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2236202362
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0245119457
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0148183537
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     22
+ --------------------------
+ BFGS| Damped update, curvature ratio y.s/(s.B.s):   -16.3754 (threshold 0.2)
+
+  Step is scaled; Scaling factor =  0.00642
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.02600501       -73.1697525839 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.01050181       -73.1830543591 -1.33E-02
+     3 OT DIIS     0.15E+00    0.1     0.00423757       -73.1852438845 -2.19E-03
+     4 OT DIIS     0.15E+00    0.1     0.00027149       -73.1856214306 -3.78E-04
+     5 OT DIIS     0.15E+00    0.1     0.00006361       -73.1856231660 -1.74E-06
+     6 OT DIIS     0.15E+00    0.1     0.00001796       -73.1856232619 -9.59E-08
+     7 OT DIIS     0.15E+00    0.1     0.00000374       -73.1856232668 -4.95E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000172       -73.1856232671 -2.91E-10
+     9 OT DIIS     0.15E+00    0.1     0.00000009       -73.1856232672 -4.91E-11
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -15.9999925436        0.0000074564
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000074557
+  Total charge density g-space grids:           0.0000074557
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.42557059596910
+  Hartree energy:                                              58.98121393935116
+  Exchange-correlation energy:                                -11.06614901399481
+
+  Total energy:                                               -73.18562326716730
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.185623267167571
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             22
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1856232672
+ OPT| Effective energy change [hartree]                            -0.0154276819
+ OPT| Predicted energy change [hartree]                            -0.0130841955
+ OPT| Scaling factor                                                0.0064200532
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.857
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2220624539
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0256576301
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0148544042
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     23
+ --------------------------
+ BFGS| Damped update, curvature ratio y.s/(s.B.s):    -8.6275 (threshold 0.2)
+
+  Step is scaled; Scaling factor =  0.00214
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.02558550       -73.1753743824 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00977434       -73.1865237775 -1.11E-02
+     3 OT DIIS     0.15E+00    0.1     0.00368049       -73.1881377245 -1.61E-03
+     4 OT DIIS     0.15E+00    0.1     0.00030073       -73.1884587331 -3.21E-04
+     5 OT DIIS     0.15E+00    0.1     0.00008139       -73.1884606174 -1.88E-06
+     6 OT DIIS     0.15E+00    0.1     0.00001802       -73.1884607740 -1.57E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000519       -73.1884607799 -5.86E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000097       -73.1884607803 -4.56E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:        -15.9999900370        0.0000099630
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:        0.0000099623
+  Total charge density g-space grids:           0.0000099623
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.40563244753356
+  Hartree energy:                                              58.99545864189092
+  Exchange-correlation energy:                                -11.06329308124047
+
+  Total energy:                                               -73.18846078030874
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.188460780327233
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             23
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1884607803
+ OPT| Effective energy change [hartree]                            -0.0028375132
+ OPT| Predicted energy change [hartree]                            -0.0138752423
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.4724315332
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.780
+ OPT|
+ OPT| Maximum step size                                             0.4724315332
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.2222451950
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0278894245
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0160028772
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     24
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.04136017       -73.1633052930 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.01806398       -73.1859144958 -2.26E-02
+     3 OT DIIS     0.15E+00    0.1     0.00511401       -73.1900159660 -4.10E-03
+     4 OT DIIS     0.15E+00    0.1     0.00058280       -73.1906391536 -6.23E-04
+     5 OT DIIS     0.15E+00    0.1     0.00016972       -73.1906455489 -6.40E-06
+     6 OT DIIS     0.15E+00    0.1     0.00002323       -73.1906462753 -7.26E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000440       -73.1906462837 -8.42E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000154       -73.1906462841 -4.29E-10
+     9 OT DIIS     0.15E+00    0.1     0.00000014       -73.1906462842 -4.24E-11
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -16.0000125784       -0.0000125784
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000125791
+  Total charge density g-space grids:          -0.0000125791
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39524285337696
+  Hartree energy:                                              59.00081229260194
+  Exchange-correlation energy:                                -11.06044264164948
+
+  Total energy:                                               -73.19064628416334
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.190646284163861
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             24
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1906462842
+ OPT| Effective energy change [hartree]                            -0.0021855038
+ OPT| Predicted energy change [hartree]                            -0.0038990228
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.2409644799
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.855
+ OPT|
+ OPT| Maximum step size                                             0.2409644799
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.1146733376
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0094341106
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0056458307
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     25
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.04805566       -73.1529100577 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.02047298       -73.1845603540 -3.17E-02
+     3 OT DIIS     0.15E+00    0.1     0.00620638       -73.1901116149 -5.55E-03
+     4 OT DIIS     0.15E+00    0.1     0.00060873       -73.1910582216 -9.47E-04
+     5 OT DIIS     0.15E+00    0.1     0.00016841       -73.1910653406 -7.12E-06
+     6 OT DIIS     0.15E+00    0.1     0.00003437       -73.1910660631 -7.23E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000675       -73.1910660894 -2.63E-08
+     8 OT DIIS     0.15E+00    0.1     0.00000237       -73.1910660905 -1.06E-09
+     9 OT DIIS     0.15E+00    0.1     0.00000024       -73.1910660906 -1.02E-10
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -16.0000102029       -0.0000102029
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000102036
+  Total charge density g-space grids:          -0.0000102036
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39283637755491
+  Hartree energy:                                              59.00261675112995
+  Exchange-correlation energy:                                -11.06026043080324
+
+  Total energy:                                               -73.19106609061113
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.191066090613731
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             25
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1910660906
+ OPT| Effective energy change [hartree]                            -0.0004198064
+ OPT| Predicted energy change [hartree]                            -0.0003393569
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.0610107888
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.845
+ OPT|
+ OPT| Maximum step size                                             0.0610107888
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0287012758
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0028942330
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0020369581
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     26
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.03012315       -73.1757021059 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.01242512       -73.1885769114 -1.29E-02
+     3 OT DIIS     0.15E+00    0.1     0.00399304       -73.1907074321 -2.13E-03
+     4 OT DIIS     0.15E+00    0.1     0.00036847       -73.1911076892 -4.00E-04
+     5 OT DIIS     0.15E+00    0.1     0.00009457       -73.1911104809 -2.79E-06
+     6 OT DIIS     0.15E+00    0.1     0.00001883       -73.1911106933 -2.12E-07
+     7 OT DIIS     0.15E+00    0.1     0.00000400       -73.1911106992 -5.85E-09
+     8 OT DIIS     0.15E+00    0.1     0.00000141       -73.1911106995 -3.47E-10
+     9 OT DIIS     0.15E+00    0.1     0.00000009       -73.1911106996 -3.71E-11
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -16.0000096399       -0.0000096399
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000096406
+  Total charge density g-space grids:          -0.0000096406
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39259377320165
+  Hartree energy:                                              59.00281869591770
+  Exchange-correlation energy:                                -11.06026438019933
+
+  Total energy:                                               -73.19111069957275
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.191110699573130
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             26
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1911106996
+ OPT| Effective energy change [hartree]                            -0.0000446090
+ OPT| Predicted energy change [hartree]                            -0.0000396672
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.0212107165
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.857
+ OPT|
+ OPT| Maximum step size                                             0.0212107165
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0095190944
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0011822063
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0005376506
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     27
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00947467       -73.1895700868 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00370528       -73.1908809808 -1.31E-03
+     3 OT DIIS     0.15E+00    0.1     0.00123145       -73.1910825181 -2.02E-04
+     4 OT DIIS     0.15E+00    0.1     0.00008061       -73.1911215635 -3.90E-05
+     5 OT DIIS     0.15E+00    0.1     0.00001136       -73.1911217272 -1.64E-07
+     6 OT DIIS     0.15E+00    0.1     0.00000266       -73.1911217298 -2.60E-09
+     7 OT DIIS     0.15E+00    0.1     0.00000064       -73.1911217300 -1.84E-10
+
+  *** SCF run converged in     7 steps ***
+
+
+  Electronic density on regular grids:        -16.0000107611       -0.0000107611
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000107618
+  Total charge density g-space grids:          -0.0000107618
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39257771998883
+  Hartree energy:                                              59.00274978218086
+  Exchange-correlation energy:                                -11.06019044366388
+
+  Total energy:                                               -73.19112172998695
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.191121729994762
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             27
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1911217300
+ OPT| Effective energy change [hartree]                            -0.0000110304
+ OPT| Predicted energy change [hartree]                            -0.0000067352
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.0090832382
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.695
+ OPT|
+ OPT| Maximum step size                                             0.0090832382
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0046620916
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0005312079
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0003172572
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     28
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00126245       -73.1911042290 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00049404       -73.1911277797 -2.36E-05
+     3 OT DIIS     0.15E+00    0.1     0.00016730       -73.1911313994 -3.62E-06
+     4 OT DIIS     0.15E+00    0.1     0.00001079       -73.1911321204 -7.21E-07
+     5 OT DIIS     0.15E+00    0.1     0.00000066       -73.1911321233 -2.93E-09
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:        -16.0000126670       -0.0000126670
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000126677
+  Total charge density g-space grids:          -0.0000126677
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39260534195081
+  Hartree energy:                                              59.00259453577443
+  Exchange-correlation energy:                                -11.06007321252281
+
+  Total energy:                                               -73.19113212329032
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.191132123300591
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             28
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1911321233
+ OPT| Effective energy change [hartree]                            -0.0000103933
+ OPT| Predicted energy change [hartree]                            -0.0000104323
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.0189147481
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.527
+ OPT|
+ OPT| Maximum step size                                             0.0189147481
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0110793431
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0004810787
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0003012450
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ --------------------------
+ OPTIMIZATION STEP:     29
+ --------------------------
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00067570       -73.1911253659 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00026336       -73.1911320434 -6.68E-06
+     3 OT DIIS     0.15E+00    0.1     0.00008741       -73.1911330618 -1.02E-06
+     4 OT DIIS     0.15E+00    0.1     0.00000595       -73.1911332579 -1.96E-07
+     5 OT DIIS     0.15E+00    0.1     0.00000034       -73.1911332588 -9.07E-10
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:        -16.0000127230       -0.0000127230
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000127237
+  Total charge density g-space grids:          -0.0000127237
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39259831306378
+  Hartree energy:                                              59.00259580945343
+  Exchange-correlation energy:                                -11.06006859287201
+
+  Total energy:                                               -73.19113325884754
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.191133258850542
+
+ OPT| **************************************************************************
+ OPT| Step number                                                             29
+ OPT| Optimization method                                                   BFGS
+ OPT| Total energy [hartree]                                      -73.1911332589
+ OPT| Effective energy change [hartree]                            -0.0000011355
+ OPT| Predicted energy change [hartree]                            -0.0000006641
+ OPT| Scaling factor                                                0.0021356040
+ OPT| Step size                                                     0.0013852682
+ OPT| Trust radius                                                  0.4724315332
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.528
+ OPT|
+ OPT| Maximum step size                                             0.0013852682
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0008732661
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0003146139
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                          YES
+ OPT|
+ OPT| RMS gradient                                                  0.0001954917
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    395
+
+ *******************************************************************************
+ ***                    GEOMETRY OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+
+ write_final_structure: Optimization converged, writing XYZ file gladly:
+  MgS-FINAL-1_29.xyz
+
+ write_final_structure: Optimization converged, writing CIF file gladly:
+  MgS-FINAL-1_29.cif
+
+ write_final_structure: Done!
+
+                    Reevaluating energy at the minimum
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.0     0.00056800       -73.1911276855 -7.32E+01
+     2 OT DIIS     0.15E+00    0.1     0.00022134       -73.1911324009 -4.72E-06
+     3 OT DIIS     0.15E+00    0.1     0.00007339       -73.1911331199 -7.19E-07
+     4 OT DIIS     0.15E+00    0.1     0.00000500       -73.1911332582 -1.38E-07
+     5 OT DIIS     0.15E+00    0.1     0.00000028       -73.1911332588 -6.41E-10
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:        -16.0000127230       -0.0000127230
+  Core density on regular grids:               15.9999999993       -0.0000000007
+  Total charge density on r-space grids:       -0.0000127237
+  Total charge density g-space grids:          -0.0000127237
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -170.52625878849275
+  Core Hamiltonian energy:                                     49.39259784620759
+  Hartree energy:                                              59.00259618668403
+  Exchange-correlation energy:                                -11.06006850324708
+
+  Total energy:                                               -73.19113325884821
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -73.191133258848211
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    13 x    13 x     8               922064     100.0%      0.0%      0.0%     
+ flops    14 x    13 x     8               992992     100.0%      0.0%      0.0%     
+ flops    14 x    14 x     8              1069376     100.0%      0.0%      0.0%     
+ flops     8 x     8 x    13              1966848     100.0%      0.0%      0.0%     
+ flops     8 x     8 x    14              2118144     100.0%      0.0%      0.0%     
+ flops    13 x     8 x     8              2381184     100.0%      0.0%      0.0%     
+ flops    14 x     8 x     8              2564352     100.0%      0.0%      0.0%     
+ flops     8 x     8 x     8              2825216     100.0%      0.0%      0.0%     
+ flops    13 x     8 x    13              4166864     100.0%      0.0%      0.0%     
+ flops    14 x     8 x    13              4487392     100.0%      0.0%      0.0%     
+ flops    13 x     8 x    14              4487392     100.0%      0.0%      0.0%     
+ flops    14 x     8 x    14              4832576     100.0%      0.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        32.814400E+06     100.0%      0.0%      0.0%
+ flops max/rank                     19.863904E+06     100.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                              15172     100.0%      0.0%      0.0%
+ number of processed stacks                 15172     100.0%      0.0%      0.0%
+ average stack size                                     1.0       0.0       0.0
+ marketing flops                    34.128800E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           7347
+ max memory usage/rank               1.653764E+09
+ # max total images/rank                        1
+ # max 3D layers                                1
+ # MPI messages exchanged                   58776
+ MPI messages size (bytes):
+  total size                        23.013544E+06
+  min size                           0.000000E+00
+  max size                           1.568000E+03
+  average size                     391.546631E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128               33534                        0
+       128 < size <=     8192               25242                 23013544
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               13                     12.
+ MP_Allreduce        34878                      8.
+ MP_Alltoall         26986                    155.
+ MP_ISend            58528                    239.
+ MP_IRecv            58528                    136.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 2     collocate general  CPU                                 123168      28.58%
+ 2     integrate general  CPU                                 110900      25.73%
+ 3     collocate general  CPU                                  78994      18.33%
+ 3     integrate general  CPU                                  71120      16.50%
+ 4     collocate general  CPU                                  13684       3.17%
+ 4     integrate general  CPU                                  12320       2.86%
+ 5     integrate general  CPU                                  11877       2.76%
+ 6     integrate general  CPU                                   7620       1.77%
+ 7     integrate general  CPU                                   1320       0.31%
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  7           1           1
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 395
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                5
+ MP_Bcast             2659                   8731.
+ MP_Allreduce        12838                     26.
+ MP_Sync               285
+ MP_Alltoall          4656                 439457.
+ MP_SendRecv          9718                  33086.
+ MP_ISendRecv         4740                  50607.
+ MP_Wait              4740
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ T. D. Kühne, M. Krack, F. R. Mohamed, M. Parrinello.
+ Phys. Rev. Lett. 98, 066401 (2007).
+ Efficient and accurate Car-Parrinello-like approach to Born-Oppenheimer 
+ molecular dynamics.
+ https://doi.org/10.1103/PhysRevLett.98.066401
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ M. Frigo, S. G. Johnson.
+ Proc. IEEE 93, 216-231 (2005).
+ The design and implementation of FFTW3.
+ https://doi.org/10.1109/JPROC.2004.840301
+
+ J. Kolafa.
+ J. Comput. Chem. 25, 335-342 (2004).
+ Time-reversible always stable predictor-corrector method for molecular dynamics 
+ of polarizable molecules.
+ https://doi.org/10.1002/jcc.10385
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ R. Lindh, A. Bernhardsson, G. Karlström, P.-Å. Malmqvist.
+ Chem. Phys. Lett. 241, 423-428 (1995).
+ On the use of a Hessian model function in molecular geometry optimizations.
+ https://doi.org/10.1016/0009-2614(95)00646-L
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.002    0.002   26.504   26.504
+ cp_geo_opt                           1  2.0    0.000    0.000   26.470   26.470
+ geoopt_bfgs                          1  3.0    0.002    0.003   26.470   26.470
+ cp_eval_at                          31  4.0    0.002    0.002   26.442   26.442
+ qs_forces                           30  5.0    0.001    0.001   26.005   26.005
+ qs_energies                         31  6.0    0.001    0.001   23.766   23.766
+ scf_env_do_scf                      31  7.0    0.001    0.001   22.376   22.376
+ scf_env_do_scf_inner_loop          280  8.0    0.006    0.012   20.997   20.997
+ rebuild_ks_matrix                  310  9.7    0.001    0.001   13.409   13.411
+ qs_ks_build_kohn_sham_matrix       310 10.7    0.027    0.029   13.408   13.410
+ sum_up_and_integrate               310 11.7    0.003    0.003   11.438   11.651
+ integrate_v_rspace                 310 12.7    0.004    0.004   11.428   11.641
+ qs_ks_update_qs_env                311  9.0    0.002    0.002   11.390   11.391
+ grid_integrate_task_list           310 13.7   11.095   11.310   11.095   11.310
+ qs_rho_update_rho_low              311  9.1    0.001    0.001   10.304   10.305
+ calculate_rho_elec                 311 10.1    0.020    0.020   10.303   10.304
+ grid_collocate_task_list           311 11.1    9.608    9.723    9.608    9.723
+ dbcsr_multiply_generic            7347 14.0    0.083    0.087    1.744    2.042
+ qs_ks_update_qs_env_forces          30  6.0    0.000    0.000    2.033    2.034
+ qs_scf_new_mos                     280  9.0    0.001    0.001    1.526    1.527
+ qs_scf_loop_do_ot                  280 10.0    0.001    0.001    1.525    1.526
+ ot_scf_mini                        280 11.0    0.002    0.002    1.467    1.469
+ init_scf_loop                       31  8.0    0.000    0.000    1.376    1.376
+ qs_vxc_create                      310 11.7    0.003    0.003    1.272    1.279
+ xc_vxc_pw_create                   310 12.7    0.138    0.144    1.270    1.277
+ init_scf_run                        31  7.0    0.000    0.000    1.099    1.100
+ scf_env_initial_rho_setup           31  8.0    0.000    0.000    1.099    1.099
+ wfi_extrapolate                     31  9.0    0.001    0.001    1.059    1.059
+ ot_mini                            280 12.0    0.001    0.001    1.025    1.026
+ xc_rho_set_and_dset_create         310 13.7    0.029    0.030    0.869    0.906
+ density_rs2pw                      311 11.1    0.005    0.006    0.649    0.860
+ qs_ot_get_derivative               280 13.0    0.001    0.001    0.847    0.849
+ transfer_rs2pw                    1586 12.0    0.004    0.006    0.391    0.690
+ fft_wrap_pw1pw2                   3757 13.1    0.007    0.007    0.657    0.676
+ mp_sum_l                         34868 15.1    0.370    0.666    0.370    0.666
+ mp_sum_d                          4433 13.0    0.354    0.641    0.354    0.641
+ xc_functional_eval                 310 14.7    0.001    0.001    0.607    0.640
+ pbe_lda_eval                       310 15.7    0.606    0.639    0.606    0.639
+ build_core_hamiltonian_matrix_      30  6.0    0.001    0.001    0.329    0.635
+ transfer_rs2pw_200                 342 12.9    0.048    0.055    0.338    0.634
+ make_m2s                         14694 15.0    0.040    0.041    0.621    0.626
+ mp_sendrecv_dv                    4758 14.0    0.316    0.606    0.316    0.606
+ calculate_ecore_overlap             61  7.0    0.000    0.000    0.308    0.605
+ fft_wrap_pw1pw2_200               1273 13.6    0.022    0.024    0.546    0.574
+ fft3d_ps                          3757 15.1    0.251    0.259    0.549    0.573
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-11-30 17:07:30.561
+ ***** ** ***  *** **   PROGRAM RAN ON                                     nixos
+ **    ****   ******    PROGRAM RAN BY                                lapislazis
+ ***** **    ** ** **   PROGRAM PROCESS ID                                 16199
+  **** **  *******  **  PROGRAM STOPPED IN /home/lapislazis/Projects/cp2k/XAS/Mg
+                                           S/Opt

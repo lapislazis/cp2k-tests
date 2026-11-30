@@ -1,0 +1,104 @@
+ # Version information for this restart file 
+ # current date 2026-11-30 16:49:50.626
+ # current working dir /home/lapislazis/Projects/cp2k/XAS/MgO/Opt
+ # Program compiled at                                       1980-01-01 00:00:00
+ # Program compiled on                                                          
+ # Program compiled for                                                   x86_64
+ # Source code revision number                                           unknown
+ &GLOBAL
+   PRINT_LEVEL LOW
+   PROJECT_NAME "MgO"
+   RUN_TYPE GEO_OPT
+   FLUSH_SHOULD_FLUSH T
+ &END GLOBAL
+ &MOTION
+   &GEO_OPT
+     TYPE MINIMIZATION
+     OPTIMIZER BFGS
+     MAX_ITER 200
+     STEP_START_VAL 1
+   &END GEO_OPT
+ &END MOTION
+ &FORCE_EVAL
+   METHOD QS
+   STRESS_TENSOR ANALYTICAL
+   &DFT
+     BASIS_SET_FILE_NAME GTH_BASIS_SETS
+     POTENTIAL_FILE_NAME GTH_POTENTIALS
+     &SCF
+       MAX_SCF 200
+       EPS_SCF  9.9999999999999995E-007
+       SCF_GUESS ATOMIC
+       &OT T
+         MINIMIZER DIIS
+         PRECONDITIONER FULL_ALL
+       &END OT
+     &END SCF
+     &QS
+       METHOD GPW
+     &END QS
+     &MGRID
+       NGRIDS 5
+       CUTOFF  4.0000000000000000E+002
+       REL_CUTOFF  6.0000000000000000E+001
+     &END MGRID
+     &XC
+       DENSITY_CUTOFF  1.0000000000000000E-010
+       GRADIENT_CUTOFF  1.0000000000000000E-010
+       TAU_CUTOFF  1.0000000000000000E-010
+       &XC_GRID
+         XC_SMOOTH_RHO NN50
+         XC_DERIV NN50_SMOOTH
+       &END XC_GRID
+       &XC_FUNCTIONAL NO_SHORTCUT
+         &PBE T
+         &END PBE
+       &END XC_FUNCTIONAL
+     &END XC
+   &END DFT
+   &SUBSYS
+     &CELL
+       A  3.0099999999999998E+000  0.0000000000000000E+000  0.0000000000000000E+000
+       B  1.5050000000000001E+000  2.6067364653911600E+000  0.0000000000000000E+000
+       C  1.5050000000000001E+000  8.6891215513038689E-001  2.4576547085924552E+000
+       PERIODIC XYZ
+       MULTIPLE_UNIT_CELL 1 1 1
+     &END CELL
+     &COORD
+       O  3.0100007806196993E+000  1.7378244130781011E+000  1.2288264311932906E+000
+       Mg -7.5515164656801502E-007 -2.4226724552559228E-007  7.4326180608769310E-007
+     &END COORD
+     &KIND "Mg"
+       BASIS_SET "DZVP-GTH"
+       ELEMENT "Mg"
+       POTENTIAL "GTH-PBE-q10"
+       &POTENTIAL
+         4 6
+           1.9275787000000000E-001 2 -2.0575390769999998E+001  3.0401673200000001E+000
+         2
+           1.4140681999999999E-001 1  4.1047292089999999E+001
+           1.0293186999999999E-001 1 -9.9856256600000002E+000
+         # Potential name: GTH-PBE-Q10 for element symbol: MG
+         # Potential read from the potential filename: GTH_POTENTIALS
+       &END POTENTIAL
+     &END KIND
+     &KIND "O"
+       BASIS_SET "DZVP-GTH"
+       ELEMENT "O"
+       POTENTIAL "GTH-PBE-q6"
+       &POTENTIAL
+         2 4
+           2.4455430000000000E-001 2 -1.6667214800000000E+001  2.4873113199999999E+000
+         2
+           2.2095592000000000E-001 1  1.8337458110000000E+001
+           2.1133246999999999E-001 0
+         # Potential name: GTH-PBE-Q6 for element symbol: O
+         # Potential read from the potential filename: GTH_POTENTIALS
+       &END POTENTIAL
+     &END KIND
+     &TOPOLOGY
+       NUMBER_OF_ATOMS 2
+       MULTIPLE_UNIT_CELL 1 1 1
+     &END TOPOLOGY
+   &END SUBSYS
+ &END FORCE_EVAL
